@@ -51,7 +51,8 @@ npm run reset-db
 ```
 src/app/
   core/                  # Interceptors, services singleton
-  shared/                # Componentes reutilizables (confirm-dialog, notification-banner)
+  shared/                # Componentes reutilizables 
+  (confirm-dialog, notification-banner)
   features/
     funds/               # Lista y suscripcion de fondos (data, domain, state, ui)
     transactions/        # Historial de transacciones

@@ -1,0 +1,13 @@
+<div class="banner" [class]="type" role="alert">
+  <mat-icon>
+    @switch (type) {
+      @case ('error') { error }
+      @case ('success') { check_circle }
+      @default { info }
+    }
+  </mat-icon>
+  <span class="banner-message">{{ message }}</span>
+  <button mat-icon-button (click)="dismissed.emit()" aria-label="Dismiss">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

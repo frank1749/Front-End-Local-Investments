@@ -1,0 +1,48 @@
+<h2>Mi Portafolio</h2>
+
+@if (error()) {
+  <app-notification-banner
+    [message]="error()!"
+    type="error"
+    (dismissed)="dismissError()"
+  />
+}
+
+<div class="portfolio-grid">
+  <!-- Balance card -->
+  <mat-card appearance="outlined" class="balance-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>account_balance_wallet</mat-icon>
+      <mat-card-title>Saldo Disponible</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="balance-amount">{{ balance() }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Subscribed funds card -->
+  <mat-card appearance="outlined" class="subscriptions-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>folder_special</mat-icon>
+      <mat-card-title>Fondos Suscritos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (subscribedFunds().length === 0) {
+        <p class="empty-message">No tiene fondos suscritos actualmente.</p>
+      } @else {
+        <mat-list>
+          @for (fund of subscribedFunds(); track fund.id) {
+            <mat-list-item>
+              <mat-icon matListItemIcon>trending_up</mat-icon>
+              <span matListItemTitle>{{ fund.name }}</span>
+              <span matListItemLine>
+                {{ fund.category }} · Monto: ${{ fund.minAmount.toLocaleString('es-CO') }}
+              </span>
+            </mat-list-item>
+            <mat-divider></mat-divider>
+          }
+        </mat-list>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

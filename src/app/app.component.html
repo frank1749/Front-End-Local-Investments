@@ -1,0 +1,29 @@
+<!-- Top toolbar with navigation -->
+<mat-toolbar color="primary" class="app-toolbar">
+  <span class="brand">BTG Pactual</span>
+
+  <nav class="nav-links">
+    <a mat-button routerLink="/funds" routerLinkActive="active-link">
+      <mat-icon>account_balance</mat-icon>
+      <span class="nav-label">Fondos</span>
+    </a>
+    <a mat-button routerLink="/transactions" routerLinkActive="active-link">
+      <mat-icon>history</mat-icon>
+      <span class="nav-label">Historial</span>
+    </a>
+    <a mat-button routerLink="/portfolio" routerLinkActive="active-link">
+      <mat-icon>account_balance_wallet</mat-icon>
+      <span class="nav-label">Mi Portafolio</span>
+    </a>
+  </nav>
+</mat-toolbar>
+
+<!-- Global loading indicator -->
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+<!-- Routed content -->
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,80 @@
+<h2>Historial de Transacciones</h2>
+
+@if (error()) {
+  <app-notification-banner
+    [message]="error()!"
+    type="error"
+    (dismissed)="dismissError()"
+  />
+}
+
+@if (transactions().length === 0) {
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <p class="empty-message">
+        <mat-icon>info</mat-icon>
+        No hay transacciones registradas aún.
+      </p>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <!-- Desktop table -->
+  <div class="table-container">
+    <table mat-table [dataSource]="transactions()" class="transactions-table">
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>Tipo</th>
+        <td mat-cell *matCellDef="let t">
+          <span class="type-badge" [class.apertura]="t.type === 'apertura'" [class.cancelacion]="t.type === 'cancelación'">
+            <mat-icon class="badge-icon">{{ t.type === 'apertura' ? 'trending_up' : 'trending_down' }}</mat-icon>
+            {{ t.type === 'apertura' ? 'Apertura' : 'Cancelación' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fundName">
+        <th mat-header-cell *matHeaderCellDef>Fondo</th>
+        <td mat-cell *matCellDef="let t">{{ t.fundName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>Monto</th>
+        <td mat-cell *matCellDef="let t">${{ t.amount.toLocaleString('es-CO') }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Fecha</th>
+        <td mat-cell *matCellDef="let t">{{ t.date | date:'short' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="notificationMethod">
+        <th mat-header-cell *matHeaderCellDef>Notificación</th>
+        <td mat-cell *matCellDef="let t">{{ t.notificationMethod | uppercase }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+
+  <!-- Mobile cards -->
+  <div class="mobile-cards">
+    @for (t of transactions(); track t.id) {
+      <mat-card appearance="outlined" class="transaction-card">
+        <mat-card-header>
+          <mat-card-title>{{ t.fundName }}</mat-card-title>
+          <mat-card-subtitle>
+            <span class="type-badge" [class.apertura]="t.type === 'apertura'" [class.cancelacion]="t.type === 'cancelación'">
+              <mat-icon class="badge-icon">{{ t.type === 'apertura' ? 'trending_up' : 'trending_down' }}</mat-icon>
+              {{ t.type === 'apertura' ? 'Apertura' : 'Cancelación' }}
+            </span>
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Monto: <strong>${{ t.amount.toLocaleString('es-CO') }}</strong></p>
+          <p>Fecha: {{ t.date | date:'medium' }}</p>
+          <p>Notificación: {{ t.notificationMethod | uppercase }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+}

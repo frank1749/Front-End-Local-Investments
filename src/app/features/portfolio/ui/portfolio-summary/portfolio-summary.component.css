@@ -1,0 +1,24 @@
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.balance-card .balance-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1565c0;
+  margin: 1rem 0;
+}
+
+.empty-message {
+  color: #666;
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+@media (max-width: 599px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}

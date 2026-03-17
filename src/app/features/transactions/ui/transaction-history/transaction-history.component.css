@@ -1,0 +1,65 @@
+.table-container {
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+}
+
+.empty-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  padding: 1rem 0;
+}
+
+.transaction-card {
+  margin-bottom: 0.75rem;
+}
+
+/* Type badge */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.type-badge.apertura {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.type-badge.cancelacion {
+  background-color: #fce4ec;
+  color: #c62828;
+  border: 1px solid #f48fb1;
+}
+
+.badge-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+  line-height: 1;
+}
+
+/* Show table on desktop, cards on mobile */
+.mobile-cards {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .table-container {
+    display: none;
+  }
+
+  .mobile-cards {
+    display: block;
+  }
+}

@@ -1,0 +1,26 @@
+<section class="p-4">
+  <mat-card>
+    <mat-card-title>👤 Users List (using Signals) Total: ({{ totalUsers() }})</mat-card-title>
+    <mat-card-subtitle>Implementing Angular Material + Signals</mat-card-subtitle>
+
+    <a mat-raised-button color="primary" routerLink="/users-classic">
+      <mat-icon>swap_horiz</mat-icon>
+      View classic version
+    </a>
+
+    <mat-divider></mat-divider>
+    <br />
+
+    @if (users().length > 0) {
+    <mat-list>
+      @for (user of users(); track user.id) {
+      <mat-list-item>
+        <div matLine>{{ user.name }} - {{ user.email }}</div>
+      </mat-list-item>
+      }
+    </mat-list>
+    } @else {
+    <p>Loading users...</p>
+    }
+  </mat-card>
+</section>

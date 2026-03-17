@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Suscribirse a fondo</h2>
+
+<mat-dialog-content>
+  <p><strong>{{ data.fund.name }}</strong></p>
+  <p>Monto mínimo: <strong>${{ data.fund.minAmount.toLocaleString('es-CO') }}</strong></p>
+  <p>Categoría: {{ data.fund.category }}</p>
+
+  <form [formGroup]="form">
+    <label id="notification-label">Método de notificación:</label>
+    <mat-radio-group formControlName="notificationMethod" aria-labelledby="notification-label" class="notification-group">
+      <mat-radio-button value="email">Email</mat-radio-button>
+      <mat-radio-button value="sms">SMS</mat-radio-button>
+    </mat-radio-group>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="confirm()">
+    Confirmar suscripción
+  </button>
+</mat-dialog-actions>

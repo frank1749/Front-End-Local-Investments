@@ -1,0 +1,28 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.banner.error {
+  background: #fdecea;
+  color: #611a15;
+}
+
+.banner.success {
+  background: #edf7ed;
+  color: #1e4620;
+}
+
+.banner.info {
+  background: #e8f4fd;
+  color: #0d3c61;
+}
+
+.banner-message {
+  flex: 1;
+}

@@ -1,0 +1,48 @@
+<section class="funds-header">
+  <h2>Fondos de Inversión</h2>
+  <p class="balance-display">Saldo disponible: <strong>{{ balance() }}</strong></p>
+</section>
+
+<!-- Error banner -->
+@if (error()) {
+  <app-notification-banner
+    [message]="error()!"
+    type="error"
+    (dismissed)="dismissError()"
+  />
+}
+
+<!-- Funds grid -->
+<div class="funds-grid">
+  @for (fund of funds(); track fund.id) {
+    <mat-card class="fund-card" appearance="outlined">
+      <!-- Category badge -->
+      <div class="card-badge" [class.fpv]="fund.category === 'FPV'" [class.fic]="fund.category === 'FIC'">
+        {{ fund.category }}
+      </div>
+
+      <mat-card-content class="card-body">
+        <h3 class="fund-name">{{ fund.name }}</h3>
+        <div class="fund-details">
+          <div class="detail-row">
+            <mat-icon class="detail-icon">payments</mat-icon>
+            <span>Monto mínimo</span>
+          </div>
+          <p class="min-amount">${{ fund.minAmount.toLocaleString('es-CO') }}</p>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="card-actions">
+        @if (isSubscribed(fund.id)) {
+          <button mat-stroked-button color="warn" class="action-btn" (click)="confirmUnsubscribe(fund)">
+            <mat-icon>cancel</mat-icon> Cancelar suscripción
+          </button>
+        } @else {
+          <button mat-flat-button color="primary" class="action-btn" (click)="openSubscribeDialog(fund)">
+            <mat-icon>add_circle</mat-icon> Suscribirse
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

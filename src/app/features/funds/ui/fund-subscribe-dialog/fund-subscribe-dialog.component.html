@@ -6,11 +6,13 @@
   <p>Categoría: {{ data.fund.category }}</p>
 
   <form [formGroup]="form">
-    <label id="notification-label">Método de notificación:</label>
-    <mat-radio-group formControlName="notificationMethod" aria-labelledby="notification-label" class="notification-group">
-      <mat-radio-button value="email">Email</mat-radio-button>
-      <mat-radio-button value="sms">SMS</mat-radio-button>
-    </mat-radio-group>
+    <fieldset>
+      <legend id="notification-label">Método de notificación:</legend>
+      <mat-radio-group formControlName="notificationMethod" aria-labelledby="notification-label" class="notification-group">
+        <mat-radio-button value="email">Email</mat-radio-button>
+        <mat-radio-button value="sms">SMS</mat-radio-button>
+      </mat-radio-group>
+    </fieldset>
   </form>
 </mat-dialog-content>
 

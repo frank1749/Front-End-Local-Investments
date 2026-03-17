@@ -31,10 +31,29 @@
       "category": "FPV"
     }
   ],
-  "transactions": [],
+  "transactions": [
+    {
+      "fundId": 1,
+      "fundName": "FPV_BTG_PACTUAL_RECAUDADORA",
+      "type": "apertura",
+      "amount": 75000,
+      "date": "2026-03-17T17:06:53.592Z",
+      "notificationMethod": "email",
+      "id": 1
+    },
+    {
+      "fundId": 4,
+      "fundName": "FDO-ACCIONES",
+      "type": "apertura",
+      "amount": 250000,
+      "date": "2026-03-17T17:06:58.365Z",
+      "notificationMethod": "sms",
+      "id": 2
+    }
+  ],
   "user": {
     "id": 1,
-    "balance": 500000,
+    "balance": 175000,
     "notificationMethod": null
   }
 }

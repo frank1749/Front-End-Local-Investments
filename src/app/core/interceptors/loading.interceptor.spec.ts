@@ -39,6 +39,7 @@ describe('loadingInterceptor', () => {
   });
 
   it('should set loading to false when request fails', () => {
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
     httpClient.get('/api/test').subscribe({ error: () => {} });
 
     expect(loadingService.loading()).toBeTrue();

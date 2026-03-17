@@ -26,7 +26,7 @@ npm install
 npm run dev
 # API disponible en http://localhost:3000
 
-# 2. Reestablecer base de datos json-server del proyecto
+# 3. Reestablecer base de datos json-server del proyecto
 npm run reset-db
 
 ```

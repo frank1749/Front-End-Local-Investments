@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { signal } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { of } from 'rxjs';
 import { By } from '@angular/platform-browser';
@@ -28,8 +28,8 @@ describe('FundsListComponent', () => {
   const subscribedIdsSignal = signal<Set<number>>(new Set());
   const balanceSignal = signal('$500.000');
 
-  let fundsStoreSpy: any;
-  let portfolioStoreSpy: any;
+  let fundsStoreSpy: Pick<FundsStore, 'funds' | 'error' | 'subscribedFundIds' | 'loadFunds' | 'subscribe' | 'unsubscribe' | 'clearError'>;
+  let portfolioStoreSpy: Pick<PortfolioStore, 'formattedBalance' | 'loadUser'>;
 
   beforeEach(async () => {
     // Reset signals
@@ -38,15 +38,20 @@ describe('FundsListComponent', () => {
     subscribedIdsSignal.set(new Set());
     balanceSignal.set('$500.000');
 
-    fundsStoreSpy = jasmine.createSpyObj('FundsStore', ['loadFunds', 'subscribe', 'unsubscribe', 'clearError']);
-    fundsStoreSpy.funds = fundsSignal;
-    fundsStoreSpy.error = errorSignal;
-    fundsStoreSpy.subscribedFundIds = subscribedIdsSignal;
-    fundsStoreSpy.loadFunds.and.resolveTo();
+    fundsStoreSpy = {
+      funds: fundsSignal.asReadonly(),
+      error: errorSignal.asReadonly(),
+      subscribedFundIds: subscribedIdsSignal.asReadonly(),
+      loadFunds: jasmine.createSpy('loadFunds').and.resolveTo(),
+      subscribe: jasmine.createSpy('subscribe'),
+      unsubscribe: jasmine.createSpy('unsubscribe'),
+      clearError: jasmine.createSpy('clearError'),
+    };
 
-    portfolioStoreSpy = jasmine.createSpyObj('PortfolioStore', ['loadUser']);
-    portfolioStoreSpy.formattedBalance = balanceSignal;
-    portfolioStoreSpy.loadUser.and.resolveTo();
+    portfolioStoreSpy = {
+      formattedBalance: balanceSignal.asReadonly(),
+      loadUser: jasmine.createSpy('loadUser').and.resolveTo(),
+    };
 
     await TestBed.configureTestingModule({
       imports: [FundsListComponent, NoopAnimationsModule, MatDialogModule],
@@ -139,7 +144,7 @@ describe('FundsListComponent', () => {
     fundsSignal.set(mockFunds);
     fixture.detectChanges();
 
-    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(undefined) } as any);
+    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(undefined) } as unknown as MatDialogRef<unknown>);
 
     component.openSubscribeDialog(mockFunds[0]);
 
@@ -147,10 +152,10 @@ describe('FundsListComponent', () => {
   });
 
   it('should call store.subscribe when dialog returns result', fakeAsync(() => {
-    fundsStoreSpy.subscribe.and.resolveTo(true);
+    (fundsStoreSpy.subscribe as jasmine.Spy).and.resolveTo(true);
     spyOn(dialog, 'open').and.returnValue({
       afterClosed: () => of({ notificationMethod: 'email' }),
-    } as any);
+    } as unknown as MatDialogRef<unknown>);
 
     component.openSubscribeDialog(mockFunds[0]);
     tick();
@@ -161,7 +166,7 @@ describe('FundsListComponent', () => {
   }));
 
   it('should open confirm dialog on unsubscribe click', () => {
-    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(false) } as any);
+    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(false) } as unknown as MatDialogRef<unknown>);
 
     component.confirmUnsubscribe(mockFunds[0]);
 
@@ -169,8 +174,8 @@ describe('FundsListComponent', () => {
   });
 
   it('should call store.unsubscribe when confirmed', fakeAsync(() => {
-    fundsStoreSpy.unsubscribe.and.resolveTo(true);
-    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(true) } as any);
+    (fundsStoreSpy.unsubscribe as jasmine.Spy).and.resolveTo(true);
+    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(true) } as unknown as MatDialogRef<unknown>);
 
     component.confirmUnsubscribe(mockFunds[0]);
     tick();
